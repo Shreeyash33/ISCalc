@@ -6,41 +6,44 @@ Author: Ark
 
 Three independent subsystems:
 
-1. Game Data — imported records (items, enchantments, affixes, monsters, locations, recipes, etc.). Describes what exists. Source of truth for imported entities; original JSON preserved.
-2. Calculation Definitions — admin-authored config describing how data interacts: relationships, formulas, modifiers, graphs, modules, variables. Describes interpretation.
-3. Execution Engine — generic interpreter of graph definitions. No game-specific knowledge.
+1. Game Data — imported records. Describes what exists. Source JSON preserved in repo as versioned static asset.
+2. Calculation Definitions — admin-authored config: relationships, formulas, modifiers, graphs, modules, variables.
+3. Execution Engine — generic interpreter of graph definitions. No game-specific knowledge. Shared TS library used by both client and admin.
 
-Boundaries: data layer exposes entity read APIs; definitions layer references entities by stable IDs; engine consumes only graph definitions + execution context.
+## Interfaces
 
-## Tech stack (recommended, awaiting approval)
+- Public client: Next.js on Vercel. Reads published config + game data. Runs shared engine. No admin functionality. No drafts.
+- Admin: independently deployable frontend (local localhost initially; capable of separate hosting). Secured backend API only. Never direct DB access.
 
-- Frontend: React + TypeScript + Vite. Node editor: React Flow.
-- Backend: Node.js (Fastify) + TypeScript.
-- Database: PostgreSQL (relational + JSONB hybrid). Migrations via Prisma or Drizzle.
-- Shared types: TypeScript package in `shared/`.
-- Testing: Vitest (unit), Playwright (E2E).
-- Auth: out of scope for v1 (single admin).
+## Tech stack (proposed, awaiting approval)
 
-## Modules
+- Public client: Next.js + TypeScript (Vercel).
+- Admin frontend: separately deployable (Vite/React or Next.js), local-first.
+- Node editor: React Flow.
+- Editor UI state: Zustand.
+- Backend: secured API (initially Next.js server-side API routes or separate service; trade-offs in DEPLOYMENT.md).
+- DB: PostgreSQL (Neon).
+- ORM: Drizzle.
+- Validation/contracts: Zod in shared/.
+- Engine: shared TypeScript package.
+- Testing: Vitest + Playwright.
 
-- `shared/` — types, contracts, validation schemas (Zod).
-- `Admin/` — admin web app.
-- `Client/` — player-facing calculator.
-- `server/` — API + execution engine (to be created).
+## Deployment topology
 
-## Key contracts
+Public Next.js (Vercel) <-> Secured Backend API <-> PostgreSQL (Neon).
+Admin frontend (local/localhost) <-> same Secured Backend API (auth required).
 
-- Graph, Node, Port, Connection, Variable, Modifier, Module defined in `shared/contracts`.
-- All IDs are UUIDs. Ports typed. Connections validated.
-- Graphs are JSON-serializable.
+## Data delivery
+
+- Source game data served as versioned static JSON via CDN (avoid full download per visit; fetch collections on demand).
+- DB stores editable config, relationships, admin metadata.
+- Published config delivered as immutable versioned payload; cacheable via Vercel/CDN; cache invalidation on publish.
 
 ## Risks
 
-- Cycle detection in nested modules.
-- Stateful/iterative mechanics not representable in pure DAG.
-- Importer schema heterogeneity.
-- Versioning/publishing consistency.
+- Nested module cycles.
+- Stateful/iterative mechanics vs pure DAG.
+- Version consistency across clients.
+- Admin auth if backend co-located with public app.
 
-## Decisions awaiting approval
-
-See DECISIONS.md.
+See DECISIONS.md, SECURITY.md, CACHING.md, DEPLOYMENT.md.
