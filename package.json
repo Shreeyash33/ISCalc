@@ -1,0 +1,21 @@
+{
+  "name": "iscalc",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev -w apps/admin",
+    "dev:public": "npm run dev -w apps/public-client",
+    "build": "npm run build -w apps/admin && npm run build -w apps/public-client",
+    "lint": "npm run lint -w apps/admin && npm run lint -w apps/public-client",
+    "typecheck": "tsc -b packages/contracts packages/engine packages/db",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
