@@ -4,7 +4,7 @@ Author: Ark
 
 ## Approach
 
-Hybrid relational + JSONB on PostgreSQL (Neon). ORM: Drizzle (proposed).
+Hybrid relational + JSONB on PostgreSQL (Neon). ORM: Drizzle. DB is source of truth for all game-related data.
 
 Tables:
 - source_imports (id, source_hash, imported_at, collection_stats JSONB)
@@ -18,4 +18,4 @@ Tables:
 - test_cases (id, graph_id, inputs JSONB, expected JSONB)
 - audit_log (id, actor, action, target, timestamp, details JSONB)
 
-Original source JSON recoverable via repo asset + source_imports. Admin metadata in entities.metadata, never overwritten on re-import. Backend owns all DB access.
+Original source JSON in repo is import source/backup only. Admin metadata in entities.metadata never overwritten on re-import. Backend owns all DB access.

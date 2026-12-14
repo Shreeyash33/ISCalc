@@ -18,4 +18,4 @@ Admin (auth required):
 - POST /graphs/:id/publish -> creates immutable published version, triggers cache invalidation
 - GET /audit-log
 
-Shared types in shared/contracts (Zod).
+Shared types in shared/contracts

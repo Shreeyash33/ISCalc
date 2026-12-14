@@ -4,4 +4,6 @@ Generic, modular, data-driven calculation platform. Initial use: Idlescape calcu
 
 Author: Ark
 
-See ARCHITECTURE.md, ROADMAP.md. Stage 0/1 in progress (docs only). No application features implemented yet.
+DB is source of truth. Monorepo Next.js apps on Vercel. See ARCHITECTURE.md.
+
+No application code implemented yet.

@@ -4,15 +4,18 @@ Author: Ark
 
 ## Topology
 
-- Public client: Next.js on Vercel. CDN-cached.
-- Backend API: initially Next.js server-side API (Vercel) OR separate service. Admin localhost calls it over HTTPS with auth.
-- Admin frontend: local-first (localhost), independently deployable later.
-- DB: Neon PostgreSQL. Backend owns connections.
+- Public client: Next.js on Vercel (apps/public-client).
+- Admin: Next.js on Vercel (apps/admin), separate deployment.
+- Backend: Next.js server-side functions initially.
+- DB: Neon PostgreSQL (connected to Vercel).
+- Shared packages: engine, contracts, db, ui.
+
+Monorepo; separate deployments and security boundaries.
 
 ## Admin to backend
 
-Admin (localhost) -> HTTPS -> backend API -> DB. Auth token/session. Never direct DB from browser.
+Admin (Vercel) -> Next.js server functions -> DB. Auth required. Localhost admin uses separate Neon branch/DB (dev isolation).
 
 ## Trade-offs
 
-Co-located API: simpler, shared deploy, but admin availability tied to Vercel and cold starts. Separate service: independent scaling/cleaner boundaries, more ops. Recommend start co-located, revisit.
+Co-located API: simpler now; extract dedicated service later if needed.

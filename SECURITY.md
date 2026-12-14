@@ -2,11 +2,14 @@
 
 Author: Ark
 
-- Admin auth + server-side authorization on every admin route.
-- DB credentials only in backend env; never browser.
-- Rate limiting on public + admin APIs.
-- Drafts vs published separated; public never sees drafts.
-- Secret management via env/secret store.
-- Publishing permission restricted to admin.
-- Audit logging for admin actions.
-- Connection pooling for Neon.
+- Admin private on Vercel; single owner account initially.
+- Auth: Google OAuth + explicit email allowlist. Google auth alone does not grant admin access.
+- No public self-registration.
+- All admin ops authorized server-side.
+- DB credentials never in browser; backend owns access.
+- HTTP-only cookies; CSRF protection on mutations.
+- Rate limiting.
+- Drafts vs published separated.
+- Audit logging.
+- Dev isolation: separate Neon branch/DB for localhost; production not modified by dev by default.
+- Future: role system with non-removable owner/superadmin (documented, not implemented).
