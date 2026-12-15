@@ -1,15 +1,12 @@
 {
   "name": "iscalc",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev:admin": "npm run dev -w apps/admin",
-    "dev:public": "npm run dev -w apps/public-client",
-    "build": "npm run build -w apps/admin && npm run build -w apps/public-client",
-    "lint": "npm run lint -w apps/admin && npm run lint -w apps/public-client",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "dev:public": "npm run dev --workspace=apps/public-client",
+    "build": "npm run build --workspace=apps/admin && npm run build --workspace=apps/public-client",
+    "lint": "npm run lint --workspace=apps/admin && npm run lint --workspace=apps/public-client",
     "typecheck": "tsc -b packages/contracts packages/engine packages/db",
     "test": "vitest run"
   },

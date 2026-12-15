@@ -1,5 +1,5 @@
 {
-  "name": "public-client",
+  "name": "@iscalc/public-client",
   "version": "0.1.0",
   "private": true,
   "scripts": {

@@ -3,3 +3,12 @@ node_modules/
 *.tsbuildinfo
 .env
 .env.local
+*.env.local
+package-lock.json
+apps/*/package-lock.json
+dist/
+dist-ssr/
+coverage/
+*.log
+.pnpm-store
+.vercel
